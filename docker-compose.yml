@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # Backend Node.js
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: chess-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=sqlite://./chess.db
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama2
+      - CORS_ORIGIN=http://localhost:5173
+    depends_on:
+      - ollama
+    volumes:
+      - ./backend/src:/app/src
+    networks:
+      - chess-network
+
+  # Ollama para análisis de IA
+  ollama:
+    image: ollama/ollama:latest
+    container_name: chess-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    networks:
+      - chess-network
+
+  # Frontend (opcional - servido desde npm run dev localmente)
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: chess-frontend
+  #   ports:
+  #     - "5173:5173"
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - chess-network
+
+volumes:
+  ollama_data:
+
+networks:
+  chess-network:
+    driver: bridge

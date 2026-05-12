@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .chess-board-classic {
+    --color-light: theme('colors.board.light');
+    --color-dark: theme('colors.board.dark');
+  }
+  .chess-board-wood {
+    --color-light: theme('colors.board.woodLight');
+    --color-dark: theme('colors.board.woodDark');
+  }
+  .chess-board-neon {
+    --color-light: theme('colors.board.neonLight');
+    --color-dark: theme('colors.board.neonDark');
+  }
+}

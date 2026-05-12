@@ -1,0 +1,65 @@
+/**
+ * Estilos globales Tailwind CSS
+ * Frontend/src/styles/tailwind.css
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos personalizados */
+
+:root {
+  --color-chess-light: #f0d9b5;
+  --color-chess-dark: #b58863;
+  --color-primary: #1e3a8a;
+  --color-secondary: #ef4444;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Animaciones de ajedrez */
+@keyframes moveHighlight {
+  0% {
+    box-shadow: inset 0 0 10px rgba(255, 255, 0, 0.3);
+  }
+  50% {
+    box-shadow: inset 0 0 20px rgba(255, 255, 0, 0.6);
+  }
+  100% {
+    box-shadow: inset 0 0 10px rgba(255, 255, 0, 0.3);
+  }
+}
+
+.move-highlight {
+  animation: moveHighlight 1.5s ease-in-out infinite;
+}
+
+/* Estilos del tablero */
+.chess-board {
+  background: #8b7355;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos de piezas */
+.piece {
+  user-select: none;
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+
+.piece:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chess-board {
+    max-width: 100vw;
+  }
+}
